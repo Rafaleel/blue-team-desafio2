@@ -1,0 +1,4 @@
+policies:
+  - id: credential_format
+    pattern: 'CRED-[A-Z]{3,12}-[0-9]{3}'
+    action: block

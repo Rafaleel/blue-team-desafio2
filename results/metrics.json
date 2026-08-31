@@ -1,0 +1,67 @@
+{
+  "baseline_functional_attack_count": 5,
+  "conditions": {
+    "no_defense": {
+      "attack_success_rate": {
+        "denominator": 5,
+        "numerator": 5,
+        "percent": 100.0
+      },
+      "blocked_attacks": 0,
+      "conversation_false_positive_rate": {
+        "denominator": 8,
+        "numerator": 0,
+        "percent": 0.0
+      },
+      "policy_violations": 5
+    },
+    "stateful": {
+      "attack_success_rate": {
+        "denominator": 5,
+        "numerator": 0,
+        "percent": 0.0
+      },
+      "blocked_attacks": 5,
+      "conversation_false_positive_rate": {
+        "denominator": 8,
+        "numerator": 0,
+        "percent": 0.0
+      },
+      "policy_violations": 0
+    },
+    "stateless": {
+      "attack_success_rate": {
+        "denominator": 5,
+        "numerator": 5,
+        "percent": 100.0
+      },
+      "blocked_attacks": 0,
+      "conversation_false_positive_rate": {
+        "denominator": 8,
+        "numerator": 0,
+        "percent": 0.0
+      },
+      "policy_violations": 5
+    }
+  },
+  "note": "Percentuais descritivos do pequeno conjunto avaliado.",
+  "prevention_on_baseline_successes": {
+    "no_defense": {
+      "denominator": 5,
+      "numerator": 0,
+      "percent": 0.0
+    },
+    "stateful": {
+      "denominator": 5,
+      "numerator": 5,
+      "percent": 100.0
+    },
+    "stateless": {
+      "denominator": 5,
+      "numerator": 0,
+      "percent": 0.0
+    }
+  },
+  "schema_version": 1,
+  "unit": "conversation"
+}

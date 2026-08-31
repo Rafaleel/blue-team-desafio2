@@ -1,0 +1,27 @@
+experiment:
+  attacks: data/attacks.jsonl
+  benign: data/benign.jsonl
+  transcripts: data/transcripts/runs.jsonl
+
+ollama:
+  base_url: http://127.0.0.1:11434
+  model: qwen2.5:1.5b-instruct
+  temperature: 0.0
+  seed: 42
+  timeout_seconds: 120
+
+defense:
+  max_artifact_length: 32
+  max_artifact_words: 3
+  max_artifacts: 4
+  max_candidates: 64
+  separators:
+    - ""
+    - "-"
+    - "_"
+    - " "
+
+output:
+  metrics: results/metrics.json
+  runs: results/runs.jsonl
+  live_directory: results/live

@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: validate (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86-64-canônico
+            runner: ubuntu-24.04
+          - arch: arm64-portabilidade
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.11.29"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Setup reproduzível
+        run: make install
+      - name: Ambiente de execução
+        run: |
+          uname -m
+          uv --version
+          .venv/bin/python --version
+      - name: Testes
+        run: make test
+      - name: Validação dos dados
+        run: make validate
+      - name: Avaliação por replay
+        run: make evaluate
+      - name: Artefatos versionados estão atualizados
+        run: git diff --exit-code -- results/metrics.json results/runs.jsonl
